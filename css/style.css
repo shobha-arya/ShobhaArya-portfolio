@@ -1,0 +1,378 @@
+/* ===== Base ===== */
+:root {
+  --color-bg: #ffffff;
+  --color-alt-bg: #eef8f5;
+  --color-text: #0d2b3e;
+  --color-muted: #4a6572;
+  --color-blue: #0a66c2;
+  --color-teal: #0a8ea0;
+  --color-green: #2e9e6b;
+  --color-mint: #bdf3e0;
+  --color-border: #d3e9e4;
+  --gradient-brand: linear-gradient(135deg, #0a66c2 0%, #0a8ea0 50%, #2e9e6b 100%);
+  --gradient-hero: linear-gradient(135deg, #073b5c 0%, #0a66c2 45%, #0a8ea0 75%, #2e9e6b 100%);
+  --radius: 12px;
+  --max-width: 1080px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+a {
+  color: var(--color-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-green);
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ===== Header / Nav ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-weight: 700;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--color-green);
+  text-decoration: none;
+}
+
+/* ===== Hero ===== */
+.hero {
+  padding: 6rem 0;
+  text-align: center;
+  background: var(--gradient-hero);
+  color: #fff;
+}
+
+.eyebrow {
+  color: var(--color-mint);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 1rem;
+}
+
+.tagline {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 760px;
+  margin: 0 auto 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--color-blue);
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  color: var(--color-green);
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* ===== Sections ===== */
+.section {
+  padding: 5rem 0;
+}
+
+.section.alt {
+  background: var(--color-alt-bg);
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  position: relative;
+  display: inline-block;
+}
+
+.section h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: 0.5rem;
+  border-radius: 4px;
+  background: var(--gradient-brand);
+}
+
+/* ===== Projects ===== */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 2px 10px rgba(10, 102, 194, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-brand);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(10, 142, 160, 0.16);
+}
+
+.card h3 {
+  color: var(--color-blue);
+}
+
+.card p {
+  color: var(--color-muted);
+}
+
+.card-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+/* ===== Experience ===== */
+.timeline {
+  list-style: none;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #0a66c2, #2e9e6b);
+}
+
+.timeline li {
+  margin-bottom: 2rem;
+}
+
+.timeline h3 {
+  font-size: 1.1rem;
+  color: var(--color-blue);
+}
+
+.meta {
+  display: inline-block;
+  color: var(--color-green);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+/* ===== Subsections (awards, education) ===== */
+.subheading {
+  font-size: 1.25rem;
+  color: var(--color-teal);
+  margin: 2.5rem 0 1rem;
+}
+
+.awards,
+.education {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--color-muted);
+}
+
+.awards li::before,
+.education li::before {
+  content: "\2713";
+  color: var(--color-green);
+  font-weight: 700;
+  margin-right: 0.5rem;
+}
+
+/* ===== Project tags ===== */
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tags li {
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #e0f2fb;
+  color: var(--color-blue);
+}
+
+.tags li:nth-child(even) {
+  background: #dff5ec;
+  color: #1f7a52;
+}
+
+/* ===== Skills ===== */
+.skills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.skills li {
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: var(--color-text);
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 3px rgba(10, 142, 160, 0.08);
+}
+
+.skills li:nth-child(3n + 1) {
+  border-color: #9ed7f5;
+}
+
+.skills li:nth-child(3n + 2) {
+  border-color: #9fdcc4;
+}
+
+/* ===== Contact ===== */
+.contact-links {
+  list-style: none;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  padding: 2rem 0;
+  text-align: center;
+  color: #fff;
+  background: var(--gradient-hero);
+}
+
+.site-footer a {
+  color: var(--color-mint);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+  .nav-links {
+    gap: 0.9rem;
+    font-size: 0.9rem;
+  }
+}
