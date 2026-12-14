@@ -989,6 +989,23 @@ img {
   gap: 0.5rem;
 }
 
+.case-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.case-logos .brand-pill-img {
+  height: 24px;
+  padding: 0.15rem 0.45rem;
+}
+
+.case-logos .brand-pill-img img {
+  max-height: 16px;
+}
+
 .case-role {
   display: inline-flex;
   align-items: center;
