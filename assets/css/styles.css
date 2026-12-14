@@ -885,6 +885,33 @@ img {
   gap: 0.25rem;
 }
 
+.case-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.case-role {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.case-role-owned {
+  background: rgba(217, 119, 6, 0.12);
+  border-color: rgba(217, 119, 6, 0.35);
+  color: #b45309;
+}
+
 .case-short {
   margin: 0.2rem 0 0;
   font-size: 0.92rem;
@@ -896,23 +923,24 @@ img {
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-pill);
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
   color: var(--accent);
-  font-size: 0.8rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1;
 }
 
 .case-toggle::before {
-  content: "View details ▾";
+  content: "▾";
 }
 
 .case-tile[open] .case-toggle::before {
-  content: "Hide details ▴";
+  content: "▴";
 }
 
 .case-details {
