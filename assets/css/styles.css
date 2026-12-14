@@ -598,23 +598,114 @@ img {
 /* ===== Experience Cards ===== */
 .timeline {
   list-style: none;
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding-left: 1.65rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.42rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent), rgba(15, 118, 110, 0.2));
+  border-radius: 2px;
 }
 
 .timeline li {
+  position: relative;
   background: var(--surface-strong);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 1.25rem;
+  border-radius: 12px;
+  padding: 1.25rem 1.35rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -1.55rem;
+  top: 1.55rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
 }
 
 .timeline li:hover {
   border-color: var(--accent-border);
   box-shadow: var(--shadow-hover);
   transform: translateY(-2px);
+}
+
+.exp-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.exp-skills span {
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.exp-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.exp-summary::-webkit-details-marker {
+  display: none;
+}
+
+.exp-summary .exp-head {
+  margin-bottom: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.exp-summary .exp-head > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.exp-summary .exp-head .meta {
+  margin-left: auto;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.exp-item[open] .case-toggle::before {
+  content: "▴";
+}
+
+.exp-details {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
 }
 
 .timeline h3 {
