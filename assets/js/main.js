@@ -4,6 +4,11 @@
 const projects = [
   {
     title: "Hansen Catalogue Simplification",
+    logos: [
+      { label: "sky", className: "logo-sky" },
+      { label: "Hansen", className: "logo-hansen" },
+      { label: "Showmax", className: "logo-showmax" },
+    ],
     description:
       "Simplified the Hansen product catalogue for Showmax (44 African territories) and SkyShowtime (22 EU territories).",
     highlights: [
@@ -14,6 +19,11 @@ const projects = [
   },
   {
     title: "International Streaming Launches",
+    logos: [
+      { label: "Peacock", className: "logo-peacock", image: "assets/images/nbcu-logo.png" },
+      { label: "SkyShowtime", className: "logo-sky" },
+      { label: "WOW", className: "logo-wow" },
+    ],
     description:
       "Key product and delivery lead for launching Peacock, SkyShowtime, Showmax and WOW across international markets.",
     highlights: [
@@ -24,6 +34,12 @@ const projects = [
   },
   {
     title: "Payment Platform Integrations",
+    logos: [
+      { label: "Adyen", className: "logo-adyen" },
+      { label: "PayPal", className: "logo-paypal" },
+      { label: "Klarna", className: "logo-klarna" },
+      { label: "Spreedly", className: "logo-spreedly" },
+    ],
     description:
       "Led event-driven integrations for revenue-critical international payment and tax providers.",
     highlights: [
@@ -34,6 +50,12 @@ const projects = [
   },
   {
     title: "Strategic Partner Integrations",
+    logos: [
+      { label: "Apple", className: "logo-apple" },
+      { label: "Amazon", className: "logo-amazon" },
+      { label: "Google", className: "logo-google" },
+      { label: "Roku", className: "logo-roku" },
+    ],
     description:
       "Delivered end-to-end partner integrations from requirements and design through UAT and release.",
     highlights: [
@@ -47,6 +69,7 @@ const projects = [
 /**
  * Reusable project card builder matching:
  * <article class="project-card">
+ *   <div class="project-logos">...</div>
  *   <h3>Project Name</h3>
  *   <p>Short project description.</p>
  *   <ul>
@@ -56,9 +79,30 @@ const projects = [
  *   <a href="PROJECT_URL">View project</a>
  * </article>
  */
-function createProjectCard({ title, description, highlights = [], url = "#" }) {
+function createProjectCard({ title, logos = [], description, highlights = [], url = "#" }) {
   const card = document.createElement("article");
   card.className = "project-card";
+
+  if (logos.length) {
+    const logosWrap = document.createElement("div");
+    logosWrap.className = "project-logos";
+    logos.forEach(({ label, className, image }) => {
+      const badge = document.createElement("span");
+      badge.className = `brand-pill ${className || ""}`.trim();
+      if (image) {
+        badge.classList.add("brand-pill-img");
+        const img = document.createElement("img");
+        img.src = image;
+        img.alt = `${label} logo`;
+        img.loading = "lazy";
+        badge.appendChild(img);
+      } else {
+        badge.textContent = label;
+      }
+      logosWrap.appendChild(badge);
+    });
+    card.appendChild(logosWrap);
+  }
 
   const heading = document.createElement("h3");
   heading.textContent = title;
