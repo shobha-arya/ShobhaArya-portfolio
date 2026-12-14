@@ -241,6 +241,21 @@ img {
   max-width: 78ch;
 }
 
+.hero .tagline.summary {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(1rem, 1.6vw, 1.08rem);
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: 0.005em;
+  color: var(--text);
+  max-width: 72ch;
+  padding: 0.9rem 1.1rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.1), rgba(255, 255, 255, 0.75));
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.08);
+}
+
 .hero .hero-actions {
   display: flex;
   justify-content: flex-start;
@@ -403,6 +418,70 @@ img {
 }
 
 /* ===== Achievements & Education Lists ===== */
+.highlight-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.highlight-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.05rem 1.1rem;
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.1), rgba(255, 255, 255, 0.85));
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md, 14px);
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.highlight-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+}
+
+.highlight-value {
+  font-size: clamp(1.5rem, 2.8vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.highlight-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.highlight-detail {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--body-copy);
+}
+
+.highlight-list {
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--body-copy);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+@media (max-width: 640px) {
+  .highlight-tiles {
+    grid-template-columns: 1fr;
+  }
+}
+
 .awards,
 .education {
   list-style: none;
@@ -429,6 +508,17 @@ img {
   font-size: 0.95rem;
   line-height: 1.6;
   flex: none;
+}
+
+.award-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.award-meta {
+  font-size: 0.88rem;
+  color: var(--muted);
 }
 
 .education li.has-logo {
