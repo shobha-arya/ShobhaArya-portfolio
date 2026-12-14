@@ -18,21 +18,6 @@ const projects = [
     url: "#contact",
   },
   {
-    title: "International Streaming Launches",
-    logos: [
-      { label: "Peacock", className: "logo-peacock", image: "assets/images/nbcu-logo.png" },
-      { label: "SkyShowtime", className: "logo-sky" },
-      { label: "WOW", className: "logo-wow" },
-    ],
-    description:
-      "Key product and delivery lead for launching Peacock, SkyShowtime, Showmax and WOW across international markets.",
-    highlights: [
-      "Product Ownership, Agile Delivery & Cross-Team Release Coordination",
-      "Launched Peacock, SkyShowtime, Showmax and WOW (Germany & Austria) with NBCUniversal",
-    ],
-    url: "#contact",
-  },
-  {
     title: "Payment Platform Integrations",
     logos: [
       { label: "Adyen", className: "logo-adyen" },
@@ -60,7 +45,6 @@ const projects = [
       "Delivered end-to-end partner integrations from requirements and design through UAT and release.",
     highlights: [
       "Apple, Amazon, Google, Roku & Boku Partner APIs",
-      "Introduced a BAU partner SKU setup process for clearer requirements and more consistent estimates",
     ],
     url: "#contact",
   },
@@ -317,6 +301,15 @@ function renderContributions(category = "All", containerId = "contributions-grid
   const fragment = document.createDocumentFragment();
   filtered.forEach((item) => fragment.appendChild(createContributionCard(item)));
   container.appendChild(fragment);
+
+  const caseTiles = document.querySelectorAll("#contributions .case-tile");
+  caseTiles.forEach((tile) => {
+    const categories = (tile.dataset.categories || "")
+      .split(",")
+      .map((c) => c.trim())
+      .filter(Boolean);
+    tile.hidden = category !== "All" && !categories.includes(category);
+  });
 }
 
 function initContributionsNav() {

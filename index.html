@@ -456,7 +456,7 @@
               <!-- Contribution cards are rendered here by assets/js/main.js -->
             </div>
 
-            <details class="case-tile" aria-label="NBCUniversal, NOW, WOW, SkyShowtime, Showmax case study">
+            <details class="case-tile" data-categories="Technical Analysis,Business Analysis,Delivery,Product Ownership" aria-label="NBCUniversal, NOW, WOW, SkyShowtime, Showmax case study">
               <summary class="case-summary">
                 <div class="case-header">
                   <div class="case-meta-row">
@@ -484,6 +484,7 @@
                       <li>Defined billing and entitlement flows, including edge cases</li>
                       <li>Supported product managers in technical conversations with partners</li>
                       <li>Worked closely with the engineering team to get the catalogue changes, putting test scenarios in place with BDD and supported E2E testing</li>
+                      <li>Introduced a BAU partner SKU setup process for clearer requirements and more consistent estimates</li>
                     </ul>
                   </div>
 
@@ -509,7 +510,7 @@
               </div>
             </details>
 
-            <details class="case-tile" aria-label="Allow Duplicate Billing across different channels case study">
+            <details class="case-tile" data-categories="Technical Analysis,Business Analysis,Delivery,Product Ownership,Analytics" aria-label="Allow Duplicate Billing across different channels case study">
               <summary class="case-summary">
                 <div class="case-header">
                   <div class="case-meta-row">
@@ -571,7 +572,7 @@
 
             </details>
 
-            <details class="case-tile" aria-label="BT onboarding case study">
+            <details class="case-tile" data-categories="Business Analysis,Product Ownership,Delivery,Technical Analysis" aria-label="BT onboarding case study">
               <summary class="case-summary">
                 <div class="case-header">
                   <div class="case-meta-row">
@@ -601,6 +602,221 @@
                     <div class="subtile">
                       <strong>BT Bundle Service</strong>
                       <p>Sold by BT only. In addition to purchasing a BT product, the customer gets access to NOW.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="case-tile" data-categories="Business Analysis,Technical Analysis,Delivery,Product Ownership,Technical Support" aria-label="HD and UHD add-on products for NOW case study">
+              <summary class="case-summary">
+                <div class="case-header">
+                  <div class="case-meta-row">
+                    <span class="case-company">SKY - NOW (GB &amp; Ireland)</span>
+                    <span class="case-role">Led</span>
+                  </div>
+                  <h3>HD and UHD add-on products for NOW</h3>
+                  <p class="case-short">Launched HD and UHD add-ons for NOW (GB and Ireland) in a tiered model.</p>
+                </div>
+                <span class="case-toggle" aria-hidden="true"></span>
+              </summary>
+
+              <div class="case-details">
+                <div class="case-body">
+                  <div class="case-block">
+                    <span class="case-label">Situation</span>
+                    <p>HD and UHD add-ons for NOW GB and Ireland were launching in a tiered model for the first time. The right advice message depended on several factors: purchase type (free trial, up-front payment (UFP) or monthly), what the customer already had, their free trial, and their tiered product in portfolio. Many products, offers and data points, plus operation types and executions, had to be agreed. It took several iterations and changes from the CATS team to enable it.</p>
+                  </div>
+
+                  <div class="case-block">
+                    <span class="case-label">Task</span>
+                    <p>As the catalogue's main point of contact, I explained how the solution would behave, when it would be ready and how it was designed. I aligned the OVP, ATOM and SDP teams' requirements, beyond the Product team's feature request, so everyone worked from the same understanding.</p>
+                  </div>
+
+                  <div class="case-block">
+                    <span class="case-label">Action</span>
+                    <p>I broke the problem into combinations of purchase type, existing entitlement and tier, and defined the expected advice for each. Where the catalogue couldn't handle a case alone, I agreed the required CATS changes and worked through iterations as gaps surfaced [add: one specific example, such as a combination that gave the wrong advice and how you fixed it].</p>
+                    <p>I shared the behaviour, timeline and design with OVP, ATOM and SDP, reflecting their requirements alongside the Product team's. I agreed data points, operation types and executions up front so every team built to the same design.</p>
+                  </div>
+
+                  <div class="case-block case-outcome">
+                    <span class="case-label">Result</span>
+                    <p>HD and UHD launched as tiered add-ons for NOW GB and Ireland [add: date and outcome, e.g. launched on time, advice correct across scenarios, no major incidents]. Teams shared one clear understanding of the behaviour [add if true: and the approach was reused for later add-on and tiering work].</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="case-tile" data-categories="Business Analysis,Technical Analysis,Product Ownership,Delivery" aria-label="Peacock tiering and cross-grade case study">
+              <summary class="case-summary">
+                <div class="case-header">
+                  <div class="case-meta-row">
+                    <span class="case-company">SKY - Peacock</span>
+                    <span class="case-role">Led</span>
+                  </div>
+                  <h3>Peacock Tiering and Cross-Grade</h3>
+                  <p class="case-short">Defined operation types and queued-offer behaviour for Peacock tiering and cross-grade before build.</p>
+                </div>
+                <span class="case-toggle" aria-hidden="true"></span>
+              </summary>
+
+              <div class="case-details">
+                <div class="case-body">
+                  <div class="case-block">
+                    <span class="case-label">Situation</span>
+                    <p>We were introducing tiering for Peacock, followed by cross-grade. The requirements were in conflict with how the platform actually behaved. The operation types, such as purchase, renewal and billing takeover, were not clearly defined for non-tiered products, so it was unclear how they should work alongside the new tiered products. The requirements for queued offers were also unclear from the start. If these had gone into build as written, different teams would have interpreted them differently [add: which teams, e.g. CATS, Hansen, OVP, Client].</p>
+                  </div>
+
+                  <div class="case-block">
+                    <span class="case-label">Task</span>
+                    <p>As the catalogue owner, I needed to get these gaps and conflicts resolved before build, so the teams were working to one agreed behaviour and we didn't find the problems in test or in production.</p>
+                  </div>
+
+                  <div class="case-block">
+                    <span class="case-label">Action</span>
+                    <p>I didn't just record the requirements as they stood. I went through the scenarios one by one: for each operation type on a non-tiered product, what should happen if the customer is also on a tier, and how queued offers should behave in each case. For each one I raised a specific question and explained what would happen if we didn't consider it, for example [add: one concrete example, such as a customer renewing a non-tiered product while a tiered offer was queued, and the wrong outcome that would result].</p>
+                    <p>Putting it in terms of effect on the customer and the billing, not as a technical objection, made it easier for Product and the other teams to decide. Once the answers were agreed, I wrote them up as clear requirements and acceptance criteria, so every team built to the same behaviour [add: how you confirmed it, e.g. a workshop or sign-off].</p>
+                  </div>
+
+                  <div class="case-block case-outcome">
+                    <span class="case-label">Result</span>
+                    <p>The operation types and queued-offer behaviour were agreed before build [add: outcome, e.g. fewer late changes, smooth testing, Peacock tiering and cross-grade delivered on time]. It also gave us a defined way to handle operation types for non-tiered products alongside tiers [only if true: which we reused afterwards].</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="case-tile" data-categories="Product Ownership,Delivery" aria-label="International Streaming Launches case study">
+              <summary class="case-summary">
+                <div class="case-header">
+                  <div class="case-meta-row">
+                    <span class="case-company">SKY - NBCU, NOW, WOW, SkyShowtime, Showmax</span>
+                    <span class="case-role case-role-owned">Owned</span>
+                  </div>
+                  <h3>International Streaming Launches</h3>
+                  <p class="case-short">Key product and offers catalogue &amp; APIs lead analyst for launching Peacock, Italy, WOW (Austria &amp; Germany), Showmax (44 African territories) and SkyShowtime (22 European territories) across international markets.</p>
+                </div>
+                <span class="case-toggle" aria-hidden="true"></span>
+              </summary>
+
+              <div class="case-details">
+                <div class="case-body">
+                  <div class="case-block">
+                    <span class="case-label">Overview</span>
+                    <p>Key product and offers catalogue &amp; APIs lead analyst for launching Peacock, Italy, WOW (Austria &amp; Germany), Showmax (44 African territories) and SkyShowtime (22 European territories) across international markets.</p>
+                  </div>
+
+                  <div class="case-block">
+                    <span class="case-label">What I did</span>
+                    <ul class="case-list">
+                      <li>Product Ownership, Agile Delivery &amp; Cross-Team Release Coordination</li>
+                    </ul>
+                  </div>
+
+                  <div class="case-block case-outcome">
+                    <span class="case-label">Outcome</span>
+                    <p>Launched Peacock, Italy, WOW (Austria &amp; Germany), Showmax (44 African territories) and SkyShowtime (22 European territories).</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="case-tile" data-categories="Technical Analysis,Delivery,Product Ownership" aria-label="Hansen on-prem to AWS EKS migration case study">
+              <summary class="case-summary">
+                <div class="case-header">
+                  <div class="case-meta-row">
+                    <span class="case-company">SKY - Hansen</span>
+                    <span class="case-role">Led</span>
+                  </div>
+                  <h3>Hansen On-Prem to AWS EKS Migration</h3>
+                  <p class="case-short">Product owner from the SRE perspective for moving the on-prem Hansen platform to AWS EKS.</p>
+                </div>
+                <span class="case-toggle" aria-hidden="true"></span>
+              </summary>
+
+              <div class="case-details">
+                <div class="case-body">
+                  <div class="case-block">
+                    <span class="case-label">Situation</span>
+                    <p>The on-prem Hansen platform was moving to AWS EKS. Because this touched the catalogue that every other team depended on, the migration couldn't be treated as a pure infrastructure change. The consuming teams needed to know exactly what would change for them, and the data had to move without breaking the live service.</p>
+                  </div>
+
+                  <div class="case-block">
+                    <span class="case-label">Task</span>
+                    <p>As product owner from the SRE perspective, I managed the relationship with the 3rd party Hansen and internal Hansen teams, and made sure the data migration approach was sound before it was committed to.</p>
+                  </div>
+
+                  <div class="case-block">
+                    <span class="case-label">What I did</span>
+                    <ul class="case-list">
+                      <li>Worked with the SRE team to understand the migration approach, then translated it into what it meant for the teams consuming the catalogue</li>
+                      <li>Produced the impact analysis so dependent teams could plan their own changes against the move to EKS</li>
+                      <li>Assessed the migration approach and recommended the option that best protected data integrity and kept disruption to the live service low</li>
+                      <li>Managed the relationship with the 3rd party Hansen and internal Hansen teams</li>
+                      <li>Kept the SLT at Sky and Hansen up to date on progress and risks</li>
+                      <li>Managed the cyber requirements for the migration</li>
+                    </ul>
+                  </div>
+
+                  <div class="case-block case-outcome">
+                    <span class="case-label">Outcome</span>
+                    <p>The consuming teams had a clear view of the impact before the move, and the data migration went ahead on an agreed approach that protected integrity and limited disruption.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="case-tile" data-categories="Technical Analysis,Delivery,Product Ownership" aria-label="Payment Platform Integrations case study">
+              <summary class="case-summary">
+                <div class="case-header">
+                  <div class="case-meta-row">
+                    <span class="case-company">SKY - Adyen, Spreedly, Klarna, PayPal, Vertex</span>
+                    <span class="case-role">Led</span>
+                  </div>
+                  <h3>Payment Platform Integrations</h3>
+                  <p class="case-short">Led event-driven integrations for revenue-critical international payment and tax providers.</p>
+                </div>
+                <span class="case-toggle" aria-hidden="true"></span>
+              </summary>
+
+              <div class="case-details">
+                <div class="case-body">
+                  <div class="case-block">
+                    <span class="case-label">Overview</span>
+                    <p>Led event-driven integrations for revenue-critical international payment and tax providers.</p>
+                  </div>
+
+                  <div class="case-block">
+                    <span class="case-label">What I did</span>
+                    <ul class="case-list">
+                      <li>Led event-driven integrations using Kafka and REST APIs</li>
+                      <li>Delivered API contracts, Kafka audit event definitions and solution designs</li>
+                    </ul>
+                  </div>
+
+                  <div class="case-block case-outcome">
+                    <span class="case-label">Outcome</span>
+                    <p>Delivered across 30+ payment initiatives.</p>
+                  </div>
+                </div>
+
+                <div class="case-subprojects">
+                  <h4 class="case-subprojects-title">Key integrations (5)</h4>
+                  <div class="subtile-grid">
+                    <div class="subtile">
+                      <strong>Adyen</strong>
+                    </div>
+                    <div class="subtile">
+                      <strong>Spreedly</strong>
+                    </div>
+                    <div class="subtile">
+                      <strong>PayPal</strong>
+                    </div>
+                    <div class="subtile">
+                      <strong>Klarna</strong>
+                    </div>
+                    <div class="subtile">
+                      <strong>Vertex</strong>
                     </div>
                   </div>
                 </div>
